@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #153677, #4e085f);
+}
+
+.todo-app {
+    width: 100%;
+    max-width: 600px;
+    margin: 100px auto;
+    padding: 40px;
+    background-color: aliceblue;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fade-in 1s ease-in-out;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-app h2 {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.todo-app img {
+    width: 40px;
+    margin-left: 10px;
+}
+
+#todo-form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#todo-input {
+    width: 70%;
+    padding: 10px;
+    border: 2px solid #4e085f;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+#todo-input:focus {
+    outline: none;
+    border-color: #153677;
+}
+
+#btn {
+    padding: 11px 20px;
+    background-color: #4e085f;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+#btn:hover {
+    background-color: #153677;
+}
+
+#btn:active {
+    background-color: #0d1a3f;
+    transform: scale(0.95);
+}
+
+#btn:focus {
+    outline: none;
+}
+
+@media (max-width: 600px) {
+    .todo-app {
+        padding: 20px;
+    }
+    #todo-input {
+        width: 100%;
+    }
+    #btn {
+        width: 30%;
+    }
+}
+
+@media (max-width: 400px) {
+    #todo-input {
+        width: 100%;
+    }
+    #btn {
+        width: 40%;
+    }
+}
+
+@media (max-width: 300px) {
+    #todo-input {
+        width: 100%;
+    }
+    #btn {
+        width: 50%;
+    }
+}
+
+@media (max-width: 200px) {
+    #todo-input {
+        width: 100%;
+    }
+    #btn {
+        width: 60%;
+    }
+}
+
+#list-container {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    width: 100%;
+}
+
+#list-container li {
+    background-color: #f0f0f04b;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px 50px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    animation: slide-in 0.4s ease forwards;
+    cursor: pointer;
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#list-container li::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    background-image: url("img/unchecked.png");
+    width: 25px;
+    height: 25px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+#list-container li.checked::before {
+    background-image: url("img/checked.png");
+}
+
+#list-container li:hover {
+    background-color: #e0e0e0;
+}
+
+#list-container li:last-child {
+    margin-bottom: 0;
+}
+
+#list-container li button {
+    background-color: #4e085f;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#list-container li button:hover {
+    background-color: #153677;
+}
+
+#list-container li button:active {
+    background-color: #0d1a3f;
+    transform: scale(0.9);
+}
+
+#list-container li button:focus {
+    outline: none;
+}
+
+.checked {
+    background-color: #d4edda;
+    color: #155724;
+    text-decoration: line-through;
+}
+
+#list-container li span {
+    cursor: pointer;
+    color: red;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+#list-container li span:hover {
+    color: darkred;
+}
+
+#list-container li span:active {
+    color: crimson;
+}
